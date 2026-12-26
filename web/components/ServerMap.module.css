@@ -1,0 +1,255 @@
+/* Three columns: sources, wires, the server. The frame spans the third, behind the
+   rows. Under 760px everything is one column inside the frame's width. */
+.map {
+  --wire: var(--line);
+  display: grid;
+  grid-template-columns: max-content minmax(48px, 140px) minmax(0, 1fr);
+  max-width: 960px;
+}
+
+.map p {
+  margin: 0;
+}
+
+/* Visitors come in from above, through Cloudflare. */
+.way {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.way i {
+  width: 1px;
+  height: 16px;
+  background: var(--wire);
+}
+
+.way i:last-child {
+  height: 20px;
+  margin-bottom: 0;
+}
+
+.frame {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.door {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 14px 32px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.door b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.projects {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 12px;
+  margin: 0;
+  padding: 0 0 16px;
+  list-style: none;
+}
+
+.project {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.source b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* The wire crosses the frame and stops at the row, 16px inside it. */
+.wire {
+  position: relative;
+  height: 1px;
+  margin: 0 -16px 0 20px;
+  background: var(--wire);
+}
+
+.wire svg {
+  position: absolute;
+  right: 0;
+  top: -4.5px;
+  fill: var(--wire);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  margin: 0 16px;
+  padding: 14px 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.unfinished .row {
+  border: 1px dashed var(--line);
+}
+
+.unfinished .wire {
+  background: repeating-linear-gradient(to right, var(--wire) 0 4px, transparent 4px 8px);
+}
+
+.name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The link covers its whole row. */
+.name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.name a:focus-visible {
+  outline: none;
+}
+
+.name a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.summary {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.stack {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Pointing at a row shows what feeds it. */
+.project:focus-within {
+  --wire: var(--text-primary);
+}
+
+.project:focus-within .row {
+  background: var(--tint);
+}
+
+@media (hover: hover) {
+  .project:has(.row:hover) {
+    --wire: var(--text-primary);
+  }
+
+  .row:hover {
+    background: var(--tint);
+  }
+
+  .row:hover .name a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.setup {
+  grid-column: 3;
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 759px) {
+  .map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .way,
+  .frame,
+  .door,
+  .projects,
+  .setup {
+    grid-column: 1;
+  }
+
+  .door {
+    padding: 14px 16px 4px;
+  }
+
+  .projects {
+    padding: 0 12px 12px;
+    row-gap: 8px;
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .source {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 8px;
+    align-items: baseline;
+  }
+
+  .wire,
+  .unfinished .wire {
+    justify-self: center;
+    width: 1px;
+    height: 20px;
+    margin: 4px 0 2px;
+    background: var(--wire);
+  }
+
+  .unfinished .wire {
+    background: repeating-linear-gradient(to bottom, var(--wire) 0 4px, transparent 4px 8px);
+  }
+
+  .wire svg {
+    top: auto;
+    right: -3.5px;
+    bottom: 0;
+    transform: rotate(90deg);
+  }
+
+  .row {
+    margin: 0;
+  }
+}

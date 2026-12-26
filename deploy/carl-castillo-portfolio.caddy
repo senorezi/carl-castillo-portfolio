@@ -1,0 +1,31 @@
+# Caddy for carlcastillo.dev: static files, no process behind it. Installed to
+# /etc/caddy/sites/ with caddy-install.sh. The snippets are in server/snippets.caddy.
+
+www.carlcastillo.dev {
+	tls /etc/caddy/certs/portfolio-origin.pem /etc/caddy/certs/portfolio-origin-key.pem
+	redir https://carlcastillo.dev{uri} permanent
+}
+
+carlcastillo.dev {
+	tls /etc/caddy/certs/portfolio-origin.pem /etc/caddy/certs/portfolio-origin-key.pem
+	encode zstd gzip
+	import security_headers
+
+	# A link to the latest release; scripts/deploy.sh switches it in one step.
+	root /srv/carl-castillo-portfolio/site
+
+	# File names under /_next/static change with their content, so they never go stale.
+	@hashed path /_next/static/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	# /past-discounts is the file past-discounts.html.
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors 404 {
+		rewrite /404.html
+		file_server
+	}
+
+	import access_log portfolio
+}

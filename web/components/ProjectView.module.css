@@ -1,0 +1,233 @@
+.page {
+  max-width: 960px;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.page h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.page h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.page p {
+  margin: 0;
+}
+
+.page section {
+  margin-top: 48px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.page .summary {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.page .note {
+  margin-top: 6px;
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 14px;
+}
+
+.header .links {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.prose {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* The diagram, with its notes beside it; above them on a narrow screen. */
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: start;
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.steps,
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 0 -12px;
+  padding: 12px;
+  border-radius: 8px;
+  scroll-margin-top: 24px;
+}
+
+.steps p,
+.rows p,
+.rows dd {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.steps p {
+  grid-column: 2;
+  max-width: 60ch;
+  color: var(--text-secondary);
+}
+
+.number {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--text-primary);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  color: var(--digit, var(--text-primary));
+  background: var(--disc, transparent);
+}
+
+/* Pointing at a step, in the diagram or in the notes, marks it in both. */
+.how:has([data-step="1"]:is(:hover, :focus-visible, :target)) [data-step="1"],
+.how:has([data-step="2"]:is(:hover, :focus-visible, :target)) [data-step="2"],
+.how:has([data-step="3"]:is(:hover, :focus-visible, :target)) [data-step="3"],
+.how:has([data-step="4"]:is(:hover, :focus-visible, :target)) [data-step="4"],
+.how:has([data-step="5"]:is(:hover, :focus-visible, :target)) [data-step="5"],
+.how:has([data-step="6"]:is(:hover, :focus-visible, :target)) [data-step="6"] {
+  --node: var(--tint);
+  --disc: var(--text-primary);
+  --digit: var(--page);
+  --line: var(--text-primary);
+}
+
+.steps li:is(:hover, :target) {
+  background: var(--hover);
+}
+
+/* Ledger rows: what on the left, why on the right. */
+.rows > * {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--gridline);
+}
+
+.rows p {
+  max-width: 68ch;
+}
+
+.rows .links {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+dl.rows > * {
+  padding: 10px 0;
+}
+
+.rows dt {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.rows dd {
+  margin: 0;
+}
+
+.page .next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.next a {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 759px) {
+  .how,
+  .rows > * {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page section {
+    margin-top: 40px;
+  }
+
+  .figure svg {
+    margin: 0 auto;
+  }
+}
+
+@media print {
+  .page section {
+    margin-top: 24px;
+  }
+
+  .figure,
+  .steps li,
+  .rows > * {
+    break-inside: avoid;
+  }
+
+  .how {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .page .next {
+    display: none;
+  }
+}

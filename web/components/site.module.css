@@ -1,0 +1,125 @@
+/* Around every page. Neutral chrome: blue is only the focus ring. */
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 8px 12px;
+  font-size: 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.shell {
+  max-width: 1008px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 40px 0 56px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* The way back to the map, on every page but the map. */
+.home {
+  margin: 0 0 32px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.intro {
+  margin-bottom: 28px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.intro p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.intro .line {
+  margin-top: 12px;
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+.status {
+  align-self: center;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.unfinished {
+  border: 1px dashed var(--line);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px 0 32px;
+  border-top: 1px solid var(--gridline);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 759px) {
+  .shell {
+    padding: 0 16px;
+  }
+
+  .main {
+    padding: 28px 0 48px;
+  }
+}
+
+@media print {
+  .shell {
+    max-width: none;
+    padding: 0;
+  }
+
+  .main {
+    padding: 0;
+  }
+}

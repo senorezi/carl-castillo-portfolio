@@ -1,0 +1,21 @@
+# Settings and secrets
+.env*
+!.env.example
+
+# Origin certificates and keys are copied to the server by hand
+*.pem
+
+# The résumé isn't kept in Git: this repository is public and its history is permanent
+*.pdf
+
+# Web
+node_modules/
+.next/
+web/out/
+
+# Releases on the server (scripts/deploy.sh)
+/releases/
+/site
+next-env.d.ts
+*.tsbuildinfo
+

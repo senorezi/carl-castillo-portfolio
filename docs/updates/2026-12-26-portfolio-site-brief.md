@@ -1,6 +1,6 @@
 # Design brief: the portfolio site
 
-Status (2026-12-26): **approved 2026-12-26**, with the résumé to follow later. This covers the home page and the three project pages. Product facts are in [PRODUCT.md](../../PRODUCT.md).
+Status (2026-12-26): **approved and built on the PC, not live yet.** The résumé follows later. See [Results](#results). This covers the home page and the three project pages. Product facts are in [PRODUCT.md](../../PRODUCT.md).
 
 ## 1. Job and audience
 
@@ -122,3 +122,32 @@ Before building (approved 2026-12-26 as written):
 Before going live:
 3. **The email address** to publish.
 4. **The résumé PDF**, without a phone number or home address.
+
+## Results
+
+Built 2026-12-26, in `web/`, with `deploy/`, `scripts/deploy.sh`, CI, `README.md`, `CLAUDE.md` and `DESIGN.md`. **Not on the server yet.**
+
+**Different from the brief:**
+- The highlight on a step needs no script: it's CSS (`:has()`), and a number in the diagram is a plain link to its note.
+- On a phone, a source sits just above its row inside the server's outline, because there's no room beside it.
+- Job Tracker's diagram outlines the server, timer and website with dashes, and a caption says dashed parts aren't running yet.
+- The email address and résumé are empty in `web/lib/profile.ts`, so those links aren't shown.
+
+**Checks:**
+
+| Check | Result |
+|---|---|
+| Tests (content and links first, then pages) | 20 passed |
+| Lint, type check, static build | Clean; 4 pages, the not-found page and a sitemap |
+| `deploy/carl-castillo-portfolio.caddy`, run locally over http with the built files | Pages 200, unknown address 404 with the site's own page, hashed files cached for a year |
+| Looked at in 320, 390, 800, 1280 and 1440 px, light and dark, plus print | The home map fits one 1440 × 900 screen; nothing scrolls sideways |
+| Impeccable's detector | No findings |
+| `scripts/deploy.sh` | ShellCheck clean; not run yet, it needs the server |
+
+The design review was done by the author of the pages, not by a separate reviewer.
+
+**To go live:**
+1. push, then pull on the server;
+2. run `scripts/deploy.sh`;
+3. `sudo caddy-install.sh /srv/carl-castillo-portfolio/deploy/carl-castillo-portfolio.caddy`;
+4. check the pages, `www`, the not-found page, the headers, and that pastdiscounts.com is unchanged.

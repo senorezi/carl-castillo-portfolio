@@ -1,0 +1,87 @@
+/* Neutrals only. --node, --disc and --digit are set by the step being pointed at
+   (ProjectView.module.css); the rest of the diagram never changes. */
+.canvas {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  overflow: visible;
+}
+
+.title,
+.sub,
+.number {
+  text-anchor: middle;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--text-primary);
+}
+
+.sub,
+.zone {
+  font-size: 12px;
+  fill: var(--text-secondary);
+}
+
+.zone {
+  font-weight: 600;
+}
+
+.node {
+  fill: var(--node, var(--surface-1));
+  stroke: var(--line);
+}
+
+.rim {
+  fill: none;
+  stroke: var(--line);
+}
+
+.boundary {
+  fill: none;
+  stroke: var(--line);
+}
+
+.area {
+  fill: var(--hover);
+}
+
+.flow {
+  fill: none;
+  stroke: var(--line);
+}
+
+.head {
+  fill: var(--line);
+}
+
+.dashed {
+  stroke-dasharray: 4 4;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.disc {
+  fill: var(--disc, var(--page));
+  stroke: var(--text-primary);
+}
+
+.number {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--digit, var(--text-primary));
+}
+
+.mark:focus-visible {
+  outline: none;
+}
+
+.mark:focus-visible .hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
