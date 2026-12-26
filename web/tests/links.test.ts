@@ -21,7 +21,7 @@ describe("links", () => {
   it("recognizes a hand-written path", () => {
     expect(HAND_WRITTEN.test('<Link href="/">')).toBe(true);
     expect(HAND_WRITTEN.test('<Link href="/job-tracker">')).toBe(true);
-    expect(HAND_WRITTEN.test('"https://pastdiscounts.com"')).toBe(false);
+    expect(HAND_WRITTEN.test('"https://pastdiscounts.carlcastillo.dev"')).toBe(false);
     expect(HAND_WRITTEN.test('"@/lib/routes"')).toBe(false);
   });
 

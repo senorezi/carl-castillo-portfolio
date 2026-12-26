@@ -51,7 +51,7 @@ export const PROJECTS: readonly Project[] = [
     status: "live",
     statusNote: null,
     source: { name: "Gmail", time: "6:00 AM" },
-    site: "https://pastdiscounts.com",
+    site: "https://pastdiscounts.carlcastillo.dev",
     // Private until its history has been checked for personal details.
     code: null,
     stackLine: ["Python", "SQLite", "Next.js"],

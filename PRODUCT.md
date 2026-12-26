@@ -25,7 +25,7 @@ The projects aren't demos. Each runs on a daily schedule with real data, on one 
 ## Operating Context
 
 - Three projects, each with its own site and repository:
-  - **Past Discounts** (pastdiscounts.com): reads promotional emails daily, finds discounts with fixed rules, and publishes a redacted copy. Live.
+  - **Past Discounts** (pastdiscounts.carlcastillo.dev): reads promotional emails daily, finds discounts with fixed rules, and publishes a redacted copy. Live.
   - **Dividend Tracker**: holdings, values and next dividends from one market-data fetch a day. Live since 2026-12-21 inside Past Discounts' site; moving to its own address.
   - **Job Tracker**: records companies' job lists daily through a three-stage pipeline on Postgres. The pipeline is built and tested; the server setup and website aren't.
 - One server runs all of them behind Cloudflare. This repository's `server/` folder holds the shared base.
