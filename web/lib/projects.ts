@@ -97,8 +97,7 @@ export const PROJECTS: readonly Project[] = [
     status: "live",
     statusNote: null,
     source: { name: "Market data", time: "7:00 AM" },
-    // Its address until it moves to dividends.carlcastillo.dev.
-    site: "https://pastdiscounts.com/dividend-calculator",
+    site: "https://dividends.carlcastillo.dev",
     code: DIVIDENDS,
     stackLine: ["Next.js", "SQLite", "Google sign-in"],
     problem:

@@ -90,7 +90,7 @@ Past Discounts choosing SQLite and Job Tracker choosing Postgres is the best com
 
 - **Not live:** the status says "being built" and there's no "Visit the site". Job Tracker starts this way.
 - **Code not public:** no "View the code" and no links to decision records. Past Discounts starts this way, because its repository is private until phase 5 of the separate sites plan.
-- **Address not final:** Dividend Tracker links to its current address on pastdiscounts.com until it moves.
+- **Address not final:** Dividend Tracker links to its current address on pastdiscounts.com until it moves. (Moved 2026-12-26: the link is now https://dividends.carlcastillo.dev.)
 - **No résumé file yet:** the link isn't shown.
 - **Page not found:** one line and a link to the map.
 - **Range:** three projects now. The map holds up to five rows before the layout needs another look.
