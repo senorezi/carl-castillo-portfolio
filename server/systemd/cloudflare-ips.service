@@ -1,0 +1,8 @@
+[Unit]
+Description=Allow only Cloudflare on ports 80 and 443
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cloudflare-ips.sh

@@ -1,0 +1,20 @@
+# Caddy's main file, shared by every site on the server. Installed to
+# /etc/caddy/Caddyfile by server/setup.sh; each project adds its own file to
+# /etc/caddy/sites/ with caddy-install.sh. Imports are relative to this file.
+#
+# Visitors reach Cloudflare, and Cloudflare reaches this server over HTTPS using
+# Cloudflare's origin certificates (SSL mode "Full (strict)"). Caddy never asks
+# Let's Encrypt for certificates, so there is nothing to renew. The firewall only
+# lets Cloudflare's addresses reach ports 80 and 443.
+{
+	auto_https disable_certs
+	servers {
+		# Log the visitor's address instead of Cloudflare's. The list is written by
+		# cloudflare-ips.sh, which also updates the firewall.
+		import cloudflare-ips.caddy
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+import snippets.caddy
+import sites/*.caddy
