@@ -1,6 +1,6 @@
 # Design brief: the portfolio site
 
-Status (2026-12-26): **approved and built on the PC, not live yet.** The résumé follows later. See [Results](#results). This covers the home page and the three project pages. Product facts are in [PRODUCT.md](../../PRODUCT.md).
+Status (2026-12-26): **live at https://carlcastillo.dev since 2026-12-26.** The email address and résumé follow later. See [Results](#results). This covers the home page and the three project pages. Product facts are in [PRODUCT.md](../../PRODUCT.md).
 
 ## 1. Job and audience
 
@@ -125,7 +125,7 @@ Before going live:
 
 ## Results
 
-Built 2026-12-26, in `web/`, with `deploy/`, `scripts/deploy.sh`, CI, `README.md`, `CLAUDE.md` and `DESIGN.md`. **Not on the server yet.**
+Built 2026-12-26, in `web/`, with `deploy/`, `scripts/deploy.sh`, CI, `README.md`, `CLAUDE.md` and `DESIGN.md`.
 
 **Different from the brief:**
 - The highlight on a step needs no script: it's CSS (`:has()`), and a number in the diagram is a plain link to its note.
@@ -142,12 +142,13 @@ Built 2026-12-26, in `web/`, with `deploy/`, `scripts/deploy.sh`, CI, `README.md
 | `deploy/carl-castillo-portfolio.caddy`, run locally over http with the built files | Pages 200, unknown address 404 with the site's own page, hashed files cached for a year |
 | Looked at in 320, 390, 800, 1280 and 1440 px, light and dark, plus print | The home map fits one 1440 × 900 screen; nothing scrolls sideways |
 | Impeccable's detector | No findings |
-| `scripts/deploy.sh` | ShellCheck clean; not run yet, it needs the server |
+| `scripts/deploy.sh` | ShellCheck clean; first run on the server took 1 min 40 s |
 
 The design review was done by the author of the pages, not by a separate reviewer.
 
-**To go live:**
-1. push, then pull on the server;
-2. run `scripts/deploy.sh`;
-3. `sudo caddy-install.sh /srv/carl-castillo-portfolio/deploy/carl-castillo-portfolio.caddy`;
-4. check the pages, `www`, the not-found page, the headers, and that pastdiscounts.com is unchanged.
+**Live 2026-12-26, 11:41 AM Eastern** (`c51c952`), with `scripts/deploy.sh` and then `caddy-install.sh`. Checked from outside:
+- all four pages answer 200; an unknown address, `/.git/config` and `/releases` answer 404;
+- `www` and `http://` redirect to `https://carlcastillo.dev`;
+- the security headers are sent, and hashed files are cached for a year;
+- CI passed, and Caddy logged no warnings;
+- pastdiscounts.com answers exactly as before.
