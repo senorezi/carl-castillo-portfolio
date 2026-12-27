@@ -15,11 +15,12 @@
 }
 
 # Usage: import access_log NAME   (writes /var/log/caddy/NAME.log)
-# Rotated files are deleted after 7 days.
+# A new file every day (or at 50 MB), deleted 7 days later: the sites' privacy pages say so.
 (access_log) {
 	log {
 		output file /var/log/caddy/{args[0]}.log {
 			roll_size 50MiB
+			roll_interval 24h
 			roll_keep_for 168h
 		}
 	}
