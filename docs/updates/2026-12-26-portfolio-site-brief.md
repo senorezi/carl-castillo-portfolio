@@ -152,3 +152,5 @@ The design review was done by the author of the pages, not by a separate reviewe
 - the security headers are sent, and hashed files are cached for a year;
 - CI passed, and Caddy logged no warnings;
 - pastdiscounts.com answers exactly as before.
+
+**Job Tracker shown as live, 2026-12-26 (evening):** its website launched, so its page has the status `live`, a link to https://jobs.carlcastillo.dev and no dashed lines.

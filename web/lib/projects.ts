@@ -137,10 +137,10 @@ export const PROJECTS: readonly Project[] = [
     slug: "job-tracker",
     name: "Job Tracker",
     summary: "Which jobs a company opened or closed since yesterday",
-    status: "being built",
-    statusNote: "The pipeline is built and tested. Running it daily on the server and the website come next.",
+    status: "live",
+    statusNote: null,
     source: { name: "Career sites", time: "7:30 AM" },
-    site: null,
+    site: "https://jobs.carlcastillo.dev",
     code: JOBS,
     stackLine: ["Python", "Postgres", "Next.js"],
     problem:
@@ -151,7 +151,7 @@ export const PROJECTS: readonly Project[] = [
       { title: "Transform reads the jobs", note: "It checks its count against the total the careers site reports." },
       { title: "Load compares with last time", note: "It marks what’s new and what’s gone. Only a complete run can mark a job as closed." },
       { title: "Failures retry, then wait", note: "After 1, 5 and 25 minutes. Then the run is set aside for a person to look at." },
-      { title: "The website shows it all", note: "Changes, open jobs, and the pipeline’s own runs. This part is being built." },
+      { title: "The website shows it all", note: "Changes, open jobs, and the pipeline’s own runs. Its account can read the data but not change it." },
     ],
     decisions: [
       {
@@ -174,8 +174,8 @@ export const PROJECTS: readonly Project[] = [
     stack: [
       { part: "Pipeline", what: "Python, one worker process per stage" },
       { part: "Data", what: "Postgres, for the queue, the run log and the jobs" },
-      { part: "Website", what: "Next.js, TypeScript (being built)" },
-      { part: "Server", what: "Ubuntu, systemd, Caddy, Cloudflare (next)" },
+      { part: "Website", what: "Next.js, React, TypeScript" },
+      { part: "Server", what: "Ubuntu, systemd, Caddy, Cloudflare" },
     ],
   },
 ];
