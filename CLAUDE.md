@@ -7,7 +7,7 @@ Plans and results are in [docs/updates/](docs/updates/), one file per change. Th
 ## Layout
 
 - `web/`: Next.js 16 with `output: "export"`: no server features. Read [web/AGENTS.md](web/AGENTS.md) before writing web code. Project facts live only in `web/lib/projects.ts`, the owner's in `web/lib/profile.ts`, and links go through `web/lib/routes.ts`.
-- `server/`: Caddy's main config, snippets, firewall and swap. **It affects every site.** Read [server/README.md](server/README.md) first.
+- `server/`: Caddy's main config, snippets, firewall, Postgres and swap. **It affects every site.** Read [server/README.md](server/README.md) first.
 - `deploy/`, `scripts/deploy.sh`: this site's Caddy file and deploy.
 
 ## Tests

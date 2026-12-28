@@ -54,7 +54,7 @@ export const PROJECTS: readonly Project[] = [
     site: "https://pastdiscounts.carlcastillo.dev",
     // Private until its history has been checked for personal details.
     code: null,
-    stackLine: ["Python", "SQLite", "Next.js"],
+    stackLine: ["Python", "Postgres", "Next.js"],
     problem:
       "“30% off” means little until you know how often a store offers it. Deal sites show today’s sale, not the history. Past Discounts reads a year of promotional emails and charts the best discount each store advertised, week by week, so you can judge whether to buy now or wait.",
     steps: [
@@ -77,15 +77,15 @@ export const PROJECTS: readonly Project[] = [
         record: null,
       },
       {
-        title: "SQLite, not Postgres",
-        why: "One program writes, once a day. A database server would add upkeep and give nothing back. The code reaches the data through interfaces, so moving later means one new adapter on each side.",
+        title: "Moved from SQLite to Postgres",
+        why: "Speed wasn’t the reason: for one program that writes once a day, SQLite was enough. In Postgres, the database itself refuses the website anything but reading the public copy. The code reaches the data through interfaces, so the move added adapters and left the rules alone, and every row was compared before the switch.",
         record: null,
-        compare: { slug: "job-tracker", text: "Job Tracker needed Postgres" },
+        compare: { slug: "job-tracker", text: "Job Tracker needed Postgres from the start" },
       },
     ],
     stack: [
       { part: "Scraper", what: "Python, Gmail API, a systemd timer" },
-      { part: "Data", what: "SQLite, one private and one public database" },
+      { part: "Data", what: "Postgres, one private and one public database" },
       { part: "Website", what: "Next.js, React, TypeScript, Recharts" },
       { part: "Server", what: "Ubuntu, Caddy, Cloudflare" },
     ],
@@ -163,7 +163,7 @@ export const PROJECTS: readonly Project[] = [
         title: "Postgres, not SQLite",
         why: "Several programs write at once, claim work from each other and will share the data with user accounts. SQLite allows one writer at a time and has no row locks.",
         record: `${JOBS}/blob/main/docs/adr/0001-postgres-for-pipeline-data.md`,
-        compare: { slug: "past-discounts", text: "Past Discounts chose SQLite" },
+        compare: { slug: "past-discounts", text: "Past Discounts started on SQLite" },
       },
       {
         title: "Fetch whole lists, then search them here",

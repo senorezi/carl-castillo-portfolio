@@ -4,7 +4,7 @@ Four sites share one server. This folder holds what belongs to all of them; each
 
 | File | What it does |
 |---|---|
-| `setup.sh` | Installs everything below, plus a 2 GB swap file and a 14-day limit on service logs. Safe to re-run |
+| `setup.sh` | Installs everything below, plus a 2 GB swap file, Postgres (local socket only, no network port) and a 14-day limit on service logs. Safe to re-run |
 | `Caddyfile` | Caddy's global settings; imports the snippets and every file in `/etc/caddy/sites/` |
 | `snippets.caddy` | The security headers and the access log that every site file imports |
 | `caddy-install.sh` | Validates the complete new Caddy config before replacing the live one. Projects use it to install their site file |
