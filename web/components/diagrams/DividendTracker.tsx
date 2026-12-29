@@ -14,7 +14,7 @@ export function DividendTrackerDiagram({ titles, label }: DiagramProps) {
       <Flow d="M109 160H172" step={1} />
       <Node x={172} y={136} w={160} title="Daily fetch" sub="two calls" />
       <Flow d="M252 184V222" step={3} />
-      <Store x={172} y={222} w={160} title="Database" sub="SQLite" step={3} />
+      <Store x={172} y={222} w={160} title="Database" sub="Postgres" step={3} />
       <Flow d="M252 282V324" step={4} />
       <Node x={172} y={324} w={160} title="Pages" sub="Next.js" step={4} />
       <Flow d="M252 372V429" />

@@ -99,7 +99,7 @@ export const PROJECTS: readonly Project[] = [
     source: { name: "Market data", time: "7:00 AM" },
     site: "https://dividends.carlcastillo.dev",
     code: DIVIDENDS,
-    stackLine: ["Next.js", "SQLite", "Google sign-in"],
+    stackLine: ["Next.js", "Postgres", "Google sign-in"],
     problem:
       "A brokerage shows what a holding is worth, but not plainly what it pays next and when. Dividend Tracker puts every holding’s next payout on one chart, and marks the ones that are still an estimate.",
     steps: [
@@ -128,7 +128,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     stack: [
       { part: "Website", what: "Next.js, React, TypeScript, Recharts" },
-      { part: "Data", what: "SQLite, Massive market data API" },
+      { part: "Data", what: "Postgres, Massive market data API" },
       { part: "Sign-in", what: "Google OAuth with PKCE, a signed cookie" },
       { part: "Server", what: "Ubuntu, systemd, Caddy, Cloudflare" },
     ],
