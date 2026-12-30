@@ -14,8 +14,8 @@ describe("projects", () => {
     }
   });
 
-  it("have either public code or a public README, never both", () => {
-    for (const p of PROJECTS) expect([p.code, p.readme].filter(Boolean), p.name).toHaveLength(1);
+  it("all have public code, in a repository of the same name", () => {
+    for (const p of PROJECTS) expect(p.code).toBe(`https://github.com/senorezi/${p.slug}`);
   });
 
   it("lead from one to the next and back to the first", () => {

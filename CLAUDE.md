@@ -2,7 +2,7 @@
 
 The static site at https://carlcastillo.dev, and `server/`, the shared base of the server that runs four projects (this, Past Discounts, Dividend Tracker, Job Tracker), each in its own repository.
 
-Plans and results are in [docs/updates/](docs/updates/), one file per change. The overall plan is the separate sites plan in the `past-discounts` repository.
+Plans and results are in [docs/updates/](docs/updates/), one file per change. The overall plan, the separate sites plan, is private: it's in the `past-discounts` folder on the PC.
 
 ## Layout
 

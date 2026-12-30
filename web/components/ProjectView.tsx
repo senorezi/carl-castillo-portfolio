@@ -17,11 +17,10 @@ export function ProjectView({ project }: { project: Project }) {
         </div>
         <p className={styles.summary}>{project.summary}</p>
         {project.statusNote && <p className={styles.note}>{project.statusNote}</p>}
-        {(project.site || project.code || project.readme) && (
+        {(project.site || project.code) && (
           <p className={styles.links}>
             {project.site && <a href={project.site}>Visit the site</a>}
             {project.code && <a href={project.code}>View the code</a>}
-            {project.readme && <a href={project.readme}>Read the README</a>}
           </p>
         )}
       </header>

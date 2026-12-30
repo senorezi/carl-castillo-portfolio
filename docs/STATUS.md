@@ -16,7 +16,7 @@ The static site at https://carlcastillo.dev: a home page and one page per projec
 
 **1. Contact links.** `web/lib/profile.ts` has `email: null` and `resume: null`, so neither is shown. The owner will choose the email address and give the résumé PDF later. The PDF is copied to the server, never committed.
 
-**2. Past Discounts' code stays private** (decided 2026-12-30). Its page links to a public repository that holds only the README.
+**2. Past Discounts' code is public** since 2026-12-30, in a new repository without the older commits. Its page has "View the code".
 
 ## Good to know
 
@@ -31,7 +31,7 @@ One owner, one server, four repositories in sibling folders. The overall plan is
 
 | App | Folder and repository | Address | State on 2026-12-26 |
 |---|---|---|---|
-| Past Discounts | `past-discounts` (private) | https://pastdiscounts.carlcastillo.dev | Live, at the root. `pastdiscounts.com` redirects there. |
+| Past Discounts | `past-discounts` (public) | https://pastdiscounts.carlcastillo.dev | Live, at the root. `pastdiscounts.com` redirects there. |
 | Portfolio | `carl-castillo-portfolio` (public) | https://carlcastillo.dev | Live. Links to the other three. |
 | Dividend Tracker | `dividend-tracker` (public) | https://dividends.carlcastillo.dev | Live. The owner checked signing in and saving. |
 | Job Tracker | `job-tracker` (public) | https://jobs.carlcastillo.dev | Live, following Airbnb. |

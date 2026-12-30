@@ -49,14 +49,14 @@ The projects aren't demos. Each runs on a daily schedule with real data, on one 
 
 ## Evidence on Hand
 
-- The manuals, plans and results in each repository; decision records in Dividend Tracker (5) and Job Tracker (7). Past Discounts has none as separate files; its decisions are in its production plan.
+- The manuals, plans and results in each repository; decision records in Dividend Tracker (5) and Job Tracker (7). Past Discounts has none as separate files; its manual explains how it works.
 - Mermaid diagrams in the Dividend Tracker and Job Tracker READMEs.
 - No testimonials, user counts, employers or years of experience are confirmed for this site. Don't invent them.
 
 ## Product Principles
 
 1. **The system is the exhibit.** Architecture leads; the person is introduced in one line.
-2. **Every claim can be checked.** It links to the live site and to the code, where the decision records are. Past Discounts' code is private, so it links to a README.
+2. **Every claim can be checked.** It links to the live site and to the code, where the decision records are.
 3. **Say what isn't finished.** "Being built" is a fact, not something to hide.
 4. **Understandable in a minute, worth ten.** The first line works for a recruiter; the depth is there for an engineer.
 

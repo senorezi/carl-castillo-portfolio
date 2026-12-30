@@ -3,7 +3,7 @@
 //
 // The rules tests/projects.test.ts holds this file to:
 // - a project that isn't live has no site link;
-// - a project whose code isn't public has no code link, but a public README instead.
+// - a project whose code isn't public has no code link.
 
 export type ProjectSlug = "past-discounts" | "dividend-tracker" | "job-tracker";
 
@@ -21,13 +21,12 @@ export type Project = {
   source: { name: string; time: string };
   site: string | null;
   code: string | null;
-  /** The public README, for a project whose code is private. */
-  readme: string | null;
   stackLine: readonly string[];
   steps: readonly Step[];
   stack: readonly { part: string; what: string }[];
 };
 
+const DISCOUNTS = "https://github.com/senorezi/past-discounts";
 const DIVIDENDS = "https://github.com/senorezi/dividend-tracker";
 const JOBS = "https://github.com/senorezi/job-tracker";
 
@@ -42,9 +41,7 @@ export const PROJECTS: readonly Project[] = [
     statusNote: null,
     source: { name: "Gmail", time: "6:00 AM" },
     site: "https://pastdiscounts.carlcastillo.dev",
-    // Private by choice (2026-12-30): it works on a private mailbox.
-    code: null,
-    readme: "https://github.com/senorezi/past-discounts-readme",
+    code: DISCOUNTS,
     stackLine: ["Python", "Postgres", "Next.js"],
     steps: [
       { title: "A timer starts the run", note: "Every day at 6:00 AM Eastern. If the server was down, the run starts when it’s back." },
@@ -70,7 +67,6 @@ export const PROJECTS: readonly Project[] = [
     source: { name: "Market data", time: "7:00 AM" },
     site: "https://dividends.carlcastillo.dev",
     code: DIVIDENDS,
-    readme: null,
     stackLine: ["Next.js", "Postgres", "Google sign-in"],
     steps: [
       { title: "A timer asks for fresh data", note: "Every day at 7:00 AM Eastern. The address it calls is closed from outside the server." },
@@ -95,7 +91,6 @@ export const PROJECTS: readonly Project[] = [
     source: { name: "Career sites", time: "7:30 AM" },
     site: "https://jobs.carlcastillo.dev",
     code: JOBS,
-    readme: null,
     stackLine: ["Python", "Postgres", "Next.js"],
     steps: [
       { title: "A timer creates the day’s runs", note: "One per company, at 7:30 AM Eastern. Creating them twice does nothing." },
