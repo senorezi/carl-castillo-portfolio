@@ -64,12 +64,6 @@
   font-weight: 600;
 }
 
-.prose {
-  max-width: 68ch;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
 /* The diagram, with its notes beside it; above them on a narrow screen. */
 .how {
   display: grid;
@@ -106,7 +100,6 @@
 }
 
 .steps p,
-.rows p,
 .rows dd {
   font-size: 15px;
   line-height: 1.55;
@@ -148,26 +141,13 @@
   background: var(--hover);
 }
 
-/* Ledger rows: what on the left, why on the right. */
+/* Ledger rows: the part on the left, what it uses on the right. */
 .rows > * {
   display: grid;
   grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
   gap: 4px 32px;
-  padding: 16px 0;
-  border-top: 1px solid var(--gridline);
-}
-
-.rows p {
-  max-width: 68ch;
-}
-
-.rows .links {
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-dl.rows > * {
   padding: 10px 0;
+  border-top: 1px solid var(--gridline);
 }
 
 .rows dt {

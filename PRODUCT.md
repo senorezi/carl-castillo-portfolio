@@ -16,7 +16,7 @@ Engineers who interview: hiring managers and senior engineers filling systems an
 
 ## Product Purpose
 
-The hub for Carl Castillo's projects. Each project has a page that explains its problem, architecture and key decisions, and links to the live site and the code. Success: a visitor can describe one system's design and one decision behind it, and opens a live site or a repository.
+The hub for Carl Castillo's projects. Each project has a page that shows how it works and what it's built with, and links to the live site and the code. Success: a visitor can describe how one system works, and opens a live site or a repository. Until 2026-12-30 the pages also explained the problem and three key decisions.
 
 ## Positioning
 
@@ -55,8 +55,8 @@ The projects aren't demos. Each runs on a daily schedule with real data, on one 
 
 ## Product Principles
 
-1. **The system is the exhibit.** Architecture and decisions lead; the person is introduced in one line.
-2. **Every claim can be checked.** It links to the live site, the code or a decision record.
+1. **The system is the exhibit.** Architecture leads; the person is introduced in one line.
+2. **Every claim can be checked.** It links to the live site or the code, where the decision records are.
 3. **Say what isn't finished.** "Being built" is a fact, not something to hide.
 4. **Understandable in a minute, worth ten.** The first line works for a recruiter; the depth is there for an engineer.
 

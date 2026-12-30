@@ -1,6 +1,7 @@
 // What the pages say, checked on the HTML the build writes.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { generateMetadata } from "@/app/[project]/page";
 import { Contact } from "@/components/Contact";
 import { ProjectView } from "@/components/ProjectView";
 import { ServerMap } from "@/components/ServerMap";
@@ -26,6 +27,19 @@ describe("the home map", () => {
 
 describe.each(PROJECTS)("$name's page", (project) => {
   const html = renderToStaticMarkup(<ProjectView project={project} />);
+
+  it("goes from how it works to what it's built with, and nothing else", () => {
+    const headings = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
+    expect(headings).toEqual(["How it works", "Built with"]);
+  });
+
+  it("is described to search engines by what's on it", async () => {
+    const { description } = await generateMetadata({
+      params: Promise.resolve({ project: project.slug }),
+      searchParams: Promise.resolve({}),
+    });
+    expect(description).toBe(`${project.summary}. How it works, step by step, and what it’s built with.`);
+  });
 
   it("has a diagram whose numbers are exactly the steps, each linked to its note", () => {
     const svg = html.match(/<svg[^>]*role="group"[\s\S]*?<\/svg>/)?.[0] ?? "";

@@ -2,7 +2,7 @@
 
 The site at https://carlcastillo.dev, and the shared setup of the server that runs it and three other projects.
 
-The home page is a map of that server: what feeds each project, when, and what runs where. Each project has a page with its problem, an architecture diagram, three key decisions and its stack.
+The home page is a map of that server: what feeds each project, when, and what runs where. Each project has a page with an architecture diagram, its steps in words and its stack.
 
 **Status:** live since 2026-12-26. See [the brief and results](docs/updates/2026-12-26-portfolio-site-brief.md).
 

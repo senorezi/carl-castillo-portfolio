@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[project]">): Pro
   if (!project) return {};
   return {
     title: project.name,
-    description: `${project.summary}. The problem, the architecture and the key decisions.`,
+    description: `${project.summary}. How it works, step by step, and what it’s built with.`,
     alternates: { canonical: projectPath(project.slug) },
   };
 }

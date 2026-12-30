@@ -25,11 +25,6 @@ export function ProjectView({ project }: { project: Project }) {
         )}
       </header>
 
-      <section aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-        <p className={styles.prose}>{project.problem}</p>
-      </section>
-
       <section aria-labelledby="how">
         <h2 id="how">How it works</h2>
         <div className={styles.how}>
@@ -52,30 +47,6 @@ export function ProjectView({ project }: { project: Project }) {
             ))}
           </ol>
         </div>
-      </section>
-
-      <section aria-labelledby="decisions">
-        <h2 id="decisions">Key decisions</h2>
-        <ul role="list" className={styles.rows}>
-          {project.decisions.map((d) => (
-            <li key={d.title}>
-              <h3>{d.title}</h3>
-              <div>
-                <p>{d.why}</p>
-                {(d.record || d.compare) && (
-                  <p className={styles.links}>
-                    {d.record && (
-                      <a href={d.record} aria-label={`Decision record: ${d.title}`}>
-                        Decision record
-                      </a>
-                    )}
-                    {d.compare && <Link href={`${projectPath(d.compare.slug)}#decisions`}>{d.compare.text}</Link>}
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section aria-labelledby="stack">

@@ -42,5 +42,5 @@ The same quiet system as Past Discounts ("The Price Ledger"): gray paper, thin r
 
 - **Server map** (`ServerMap`): sources, wires and the server in three columns that share one grid; one column under 760px. It's page text with lines around it, not an image. Holds up to five projects before it needs another look.
 - **Project diagram** (`components/diagrams/`): drawn on a 360-wide canvas and shown at most 420px wide, so its text stays readable on a phone. Built from `Node`, `Store` (a cylinder), `Zone`, `Flow` and `Mark`. A `Mark` is a link to its step's note; the notes are the diagram's text version.
-- **Ledger rows** (decisions, stack): a bold label on the left, the text on the right, hairlines between; stacked under 760px.
+- **Ledger rows** (stack): a bold label on the left, the text on the right, hairlines between; stacked under 760px.
 - **Status**: a small pill with the word "live" or "being built".

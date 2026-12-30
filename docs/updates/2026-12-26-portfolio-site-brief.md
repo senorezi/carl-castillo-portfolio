@@ -154,3 +154,5 @@ The design review was done by the author of the pages, not by a separate reviewe
 - pastdiscounts.com answers exactly as before.
 
 **Job Tracker shown as live, 2026-12-26 (evening):** its website launched, so its page has the status `live`, a link to https://jobs.carlcastillo.dev and no dashed lines.
+
+**Shorter project pages, 2026-12-30:** "The problem" and "Key decisions" were removed. See [the plan](2026-12-30-remove-problem-and-decisions-plan.md).
