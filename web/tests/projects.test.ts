@@ -14,6 +14,10 @@ describe("projects", () => {
     }
   });
 
+  it("have either public code or a public README, never both", () => {
+    for (const p of PROJECTS) expect([p.code, p.readme].filter(Boolean), p.name).toHaveLength(1);
+  });
+
   it("lead from one to the next and back to the first", () => {
     expect(PROJECTS.map((p) => nextProject(p.slug).slug)).toEqual(["dividend-tracker", "job-tracker", "past-discounts"]);
   });

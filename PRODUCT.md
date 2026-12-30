@@ -56,7 +56,7 @@ The projects aren't demos. Each runs on a daily schedule with real data, on one 
 ## Product Principles
 
 1. **The system is the exhibit.** Architecture leads; the person is introduced in one line.
-2. **Every claim can be checked.** It links to the live site or the code, where the decision records are.
+2. **Every claim can be checked.** It links to the live site and to the code, where the decision records are. Past Discounts' code is private, so it links to a README.
 3. **Say what isn't finished.** "Being built" is a fact, not something to hide.
 4. **Understandable in a minute, worth ten.** The first line works for a recruiter; the depth is there for an engineer.
 

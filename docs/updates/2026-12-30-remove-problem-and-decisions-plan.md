@@ -4,7 +4,7 @@ Status (2026-12-30):
 
 | Phase | Status |
 |---|---|
-| 1 (Remove both sections) | **Built 2026-12-30.** Not committed or deployed yet. |
+| 1 (Remove both sections) | **Live since 2026-12-30** (`804aa92`). |
 
 ## Goal
 

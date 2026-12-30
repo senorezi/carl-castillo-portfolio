@@ -16,7 +16,7 @@ The static site at https://carlcastillo.dev: a home page and one page per projec
 
 **1. Contact links.** `web/lib/profile.ts` has `email: null` and `resume: null`, so neither is shown. The owner will choose the email address and give the résumé PDF later. The PDF is copied to the server, never committed.
 
-**2. Past Discounts' code link** stays off until that repository is public.
+**2. Past Discounts' code stays private** (decided 2026-12-30). Its page links to a public repository that holds only the README.
 
 ## Good to know
 

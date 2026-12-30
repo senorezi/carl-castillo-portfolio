@@ -54,6 +54,11 @@ describe.each(PROJECTS)("$name's page", (project) => {
     for (const link of [project.site, project.code]) if (link) expect(hrefs(html)).toContain(link);
   });
 
+  it("offers the README, by that name, when the code is private", () => {
+    expect(html.includes("Read the README")).toBe(project.readme !== null);
+    if (project.readme) expect(hrefs(html)).toContain(project.readme);
+  });
+
   it("says what isn't finished", () => {
     expect(html).toContain(project.status);
     if (project.statusNote) expect(html).toContain(project.statusNote);
